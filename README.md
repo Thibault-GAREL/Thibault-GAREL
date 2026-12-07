@@ -194,6 +194,9 @@ How the loop, the tools and the context engineering turn a stateless language mo
 🌊 **[Transformer Alternatives](https://github.com/Thibault-GAREL/Transformer_alternative)**<br>
 State space models, linear attention, modern RNNs and hybrids, or what replaces attention once the KV cache stops fitting
 
+🎯 **[Native Sparse Attention](https://github.com/Thibault-GAREL/Native_Sparse_Attention)**<br>
+Sparse attention learned from pretraining, or how DeepSeek makes each query read 5.6k tokens instead of 65k without losing quality
+
 </div>
 
 </details>
