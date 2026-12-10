@@ -9,18 +9,20 @@ in the README. Three outputs:
    the grid like any other tile.
 2. The highlight cards listed in `generate_cards.highlight_cards`, dark and light,
    with the usual shadow.
-3. The teaser, `badges/more_projects.webp` and `_light.webp`: three rows of other
-   project tiles, blurred more and more towards the bottom and fading out, like a
-   paywalled article. GitHub strips CSS, so the blur is baked into an image. Its
-   background is transparent, so it blends into any GitHub theme.
+3. The teaser, `badges/more_projects.webp` and `_light.webp`: the first lines of
+   All Projects (Research paper, OPENER, Law-OPENER), cut from the README itself,
+   blurred more and more towards the bottom and fading out, like a paywalled
+   article. GitHub strips CSS, so the blur is baked into an image. Its background
+   is transparent, so it blends into any GitHub theme.
 
-No SVG rasteriser is installed in the venvs, so headless Chrome renders the tiles
+No SVG rasteriser is installed in the venvs, so headless Chrome renders the page
 (see make_research_thumbs.py), and Pillow, numpy and OpenCV do the rest.
 
 Usage (basic_env):
     python make_highlights.py
 """
 
+import re
 import subprocess
 import tempfile
 from pathlib import Path
@@ -75,38 +77,46 @@ def build_cards() -> None:
 
 # ── 3. Teaser ─────────────────────────────────────────────────────────────────
 
-# Tiles that are not in Selected Work, so the teaser hints at something new.
-# (logo file, card stem), two per row as in the README.
-TEASER_ROWS = [
-    [('lm_modern_llm.png', 'lm_modern_llm'), ('lm_j_space.png', 'lm_j_space')],
-    [('vision_lora.png', 'vision_finetune_sd'), ('vision_gan.png', 'vision_gan')],
-    [('wm_snake.webp', 'wm_snake'), ('rl_unity_drive.webp', 'rl_unity_drive')],
-]
+# The teaser is a cut of the README itself: the first lines of All Projects,
+# from the Research paper heading up to the Language Models one, rendered the
+# way GitHub renders them. Rerun this script when that part of the README changes.
+TEASER_FROM = '<h3 align="center">📄 Research paper</h3>'
+TEASER_TO = '<h3 align="center">📝 Language Models</h3>'
 
-# README geometry: a logo shown at height 145 is 211 px wide, a card 200 x 144,
-# `&emsp;` between two tiles, `<br><br>` between two rows.
-TEASER_W = 860
-ROW_H = 145
-ROW_GAP = 24
-PAIR_GAP = 16
-TOP_PAD = 6                      # keeps the rounded top corners of the first row
-SCALE = 2                        # rendered at 2x, shown at 860 px wide
+TEASER_W = 860                   # shown at 860 px wide, like the rows of tiles
+TOP_PAD = 6                      # keeps the top of the first heading
+MAX_H = 1400                     # render height, cropped to the content afterwards
+SCALE = 2                        # rendered at 2x
 
-# The Gaussian sigma grows exponentially down the image: about 0.3 px at the top,
-# 1.5 px at mid height (titles still guessable), 14 px at the bottom (display px).
+# The Gaussian sigma grows exponentially down the image: sharp over the headings
+# and the first row of tiles, about 1 px over the second, 14 px at the bottom
+# (display px).
 BLUR_MAX = 14 * SCALE
-BLUR_GROWTH = 4.5
-FADE_START = 0.50                # share of the height where the fade out begins
+BLUR_GROWTH = 5.5
+FADE_START = 0.55                # share of the height where the fade out begins
+
+# The few rules of GitHub's markdown stylesheet that this excerpt uses.
+THEMES = {
+    'dark':  {'fg': '#f0f6fc', 'border': '#3d444d', 'suffix': ''},
+    'light': {'fg': '#1f2328', 'border': '#d1d9e0', 'suffix': '_light'},
+}
 
 TEASER_HTML = """<!doctype html><meta charset="utf-8">
+<base href="{base}">
 <style>
 html,body{{margin:0;padding:0;background:{bg}}}
-body{{padding-top:{top_pad}px}}
-.row{{display:flex;justify-content:center;gap:{pair_gap}px;height:{row_h}px;margin-bottom:{row_gap}px}}
-.pair{{display:flex;align-items:flex-start}}
-.pair img{{display:block}}
+body{{padding-top:{top_pad}px;width:{width}px;color:{fg};font-size:16px;line-height:1.5;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji"}}
+h3,h4{{margin-top:24px;margin-bottom:16px;font-weight:600;line-height:1.25}}
+h3{{font-size:1.25em}}
+h4{{font-size:1em}}
+body>:first-child{{margin-top:0}}
+hr{{height:.25em;padding:0;margin:24px 0;background-color:{border};border:0}}
+p{{margin-top:0;margin-bottom:16px}}
+a{{text-decoration:none}}
+img{{max-width:100%}}
 </style>
-{rows}"""
+{body}"""
 
 
 def still_frame(path: Path, folder: Path) -> Path:
@@ -119,32 +129,62 @@ def still_frame(path: Path, folder: Path) -> Path:
     return target
 
 
-def render_rows(theme: str, bg: str, folder: Path) -> Image.Image:
-    rows = []
-    for row in TEASER_ROWS:
-        pairs = []
-        for logo, card in row:
-            logo_png = still_frame(LOGOS / logo, folder)
-            card_svg_path = (CARDS_DIR / f'{card}{"_light" if theme == "light" else ""}.svg').resolve()
-            pairs.append(
-                f'<div class="pair"><img src="{logo_png.as_uri()}" height="{ROW_H}">'
-                f'<img src="{card_svg_path.as_uri()}" width="200"></div>'
-            )
-        rows.append(f'<div class="row">{"".join(pairs)}</div>')
+def readme_excerpt(theme: str, folder: Path) -> str:
+    """The README lines of the teaser, as the HTML GitHub would produce.
 
-    height = TOP_PAD + len(TEASER_ROWS) * (ROW_H + ROW_GAP) - ROW_GAP
+    Markdown headings and rules become tags, each <picture> keeps the card of the
+    theme, and animated logos are swapped for a still frame.
+    """
+    readme = Path('README.md').read_text(encoding='utf-8')
+    excerpt = readme[readme.index(TEASER_FROM):readme.index(TEASER_TO)]
+
+    lines = []
+    for line in excerpt.splitlines():
+        if line.strip() == '---':
+            lines.append('<hr>')
+        elif line.startswith('#### '):
+            title = re.sub(r'[*][*](.+)[*][*]', r'<strong>\1</strong>', line[5:])
+            lines.append('<h4>' + title + '</h4>')
+        else:
+            lines.append(line)
+    html = '\n'.join(lines)
+
+    suffix = THEMES[theme]['suffix']
+    html = re.sub(
+        r'<picture><source media="\(prefers-color-scheme: light\)" srcset="([^"]+)"/><img src="([^"]+)"',
+        lambda m: f'<picture><img src="{m.group(1) if suffix else m.group(2)}"',
+        html,
+    )
+    return re.sub(
+        r'src="([^"]+[.]webp)"',
+        lambda m: f'src="{still_frame(Path(m.group(1)), folder).as_uri()}"',
+        html,
+    )
+
+
+def render_excerpt(theme: str, bg: str, folder: Path) -> Image.Image:
+    colors = THEMES[theme]
     page = folder / f'teaser_{theme}_{bg.strip("#")}.html'
     png = folder / f'teaser_{theme}_{bg.strip("#")}.png'
-    page.write_text(TEASER_HTML.format(bg=bg, pair_gap=PAIR_GAP, row_h=ROW_H,
-                                       row_gap=ROW_GAP, top_pad=TOP_PAD, rows=''.join(rows)), encoding='utf-8')
+    page.write_text(TEASER_HTML.format(
+        base=Path('.').resolve().as_uri() + '/', bg=bg, top_pad=TOP_PAD, width=TEASER_W,
+        fg=colors['fg'], border=colors['border'], body=readme_excerpt(theme, folder),
+    ), encoding='utf-8')
     subprocess.run(
         [str(CHROME), '--headless=new', '--disable-gpu', '--hide-scrollbars',
          '--allow-file-access-from-files', f'--force-device-scale-factor={SCALE}',
-         f'--window-size={TEASER_W},{height + WINDOW_SLACK}',
+         # wider than the page: the window frame eats a few pixels of width too
+         f'--window-size={TEASER_W + 200},{MAX_H + WINDOW_SLACK}',
          f'--screenshot={png}', page.as_uri()],
         check=True, capture_output=True,
     )
-    return Image.open(png).convert('RGB').crop((0, 0, TEASER_W * SCALE, height * SCALE))
+    return Image.open(png).convert('RGB').crop((0, 0, TEASER_W * SCALE, MAX_H * SCALE))
+
+
+def crop_to_content(premul: np.ndarray) -> np.ndarray:
+    """Drop the empty bottom of the render (the page is taller than the excerpt)."""
+    rows = np.nonzero(premul[..., 3].max(axis=1) > 0.01)[0]
+    return premul[:rows[-1] + 1]
 
 
 def unmatte(on_black: Image.Image, on_white: Image.Image) -> np.ndarray:
@@ -210,9 +250,9 @@ def build_teaser() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
         for theme, suffix in [('dark', ''), ('light', '_light')]:
-            on_black = render_rows(theme, '#000000', folder)
-            on_white = render_rows(theme, '#ffffff', folder)
-            teaser = to_image(progressive_blur(unmatte(on_black, on_white)))
+            on_black = render_excerpt(theme, '#000000', folder)
+            on_white = render_excerpt(theme, '#ffffff', folder)
+            teaser = to_image(progressive_blur(crop_to_content(unmatte(on_black, on_white))))
             path = Path('badges') / f'more_projects{suffix}.webp'
             teaser.save(path, 'WEBP', quality=82, method=6)
             print(f'  ok  {path}  {teaser.width}x{teaser.height}  {path.stat().st_size // 1024} Ko')

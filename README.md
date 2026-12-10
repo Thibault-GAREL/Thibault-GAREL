@@ -58,12 +58,17 @@ I'm an **AI maker** at [Intelligence Lab](https://www.ece.fr/intelligence-lab/),
 <p align="center">
 <a href="https://github.com/Thibault-GAREL/LyRIDS_OPENER"><img src="Logo_Featured_Projects_compressed/research_opener_paper.png" height="145" alt="OPENER paper"/><picture><source media="(prefers-color-scheme: light)" srcset="badges/cards/highlight_opener_light.svg"/><img src="badges/cards/highlight_opener.svg" width="200"/></picture></a>&emsp;<a href="https://aclanthology.org/2026.nllp-1.40/"><img src="Logo_Featured_Projects_compressed/research_law_opener_paper.png" height="145" alt="NLLP paper"/><picture><source media="(prefers-color-scheme: light)" srcset="badges/cards/research_law_opener_paper_light.svg"/><img src="badges/cards/research_law_opener_paper.svg" width="200"/></picture></a><br><br>
 <a href="https://lnkd.in/p/eQRW2rQ9"><img src="Logo_Group_Projects_compressed/group_hackathon_cnd_tile.png" height="145" alt="Hackathon CND"/><picture><source media="(prefers-color-scheme: light)" srcset="badges/cards/highlight_cnd_light.svg"/><img src="badges/cards/highlight_cnd.svg" width="200"/></picture></a>&emsp;<a href="https://github.com/Thibault-GAREL/Language_Models"><img src="Logo_Featured_Projects_compressed/lm_original_llm.png" height="145" alt="Original LLM"/><picture><source media="(prefers-color-scheme: light)" srcset="badges/cards/lm_original_llm_light.svg"/><img src="badges/cards/lm_original_llm.svg" width="200"/></picture></a><br><br>
-<a href="https://github.com/Thibault-GAREL/Neural_Network_from_Scratch"><img src="Logo_Featured_Projects_compressed/neural_net_from_scratch.webp" height="145" alt="Neural Networks"/><picture><source media="(prefers-color-scheme: light)" srcset="badges/cards/neural_scratch_light.svg"/><img src="badges/cards/neural_scratch.svg" width="200"/></picture></a>&emsp;<a href="https://thibault-garel.vercel.app/#projects-reinforcement-learning"><img src="Logo_Featured_Projects_compressed/rl_snake_ppo.webp" height="145" alt="Reinforcement Learning"/><picture><source media="(prefers-color-scheme: light)" srcset="badges/cards/highlight_rl_light.svg"/><img src="badges/cards/highlight_rl.svg" width="200"/></picture></a><br><br>
+<a href="https://github.com/Thibault-GAREL/Neural_Network_from_Scratch"><img src="Logo_Featured_Projects_compressed/neural_net_from_scratch.webp" height="145" alt="Neural Networks"/><picture><source media="(prefers-color-scheme: light)" srcset="badges/cards/neural_scratch_light.svg"/><img src="badges/cards/neural_scratch.svg" width="200"/></picture></a>&emsp;<a href="https://thibault-garel.vercel.app/#projects-reinforcement-learning"><img src="Logo_Featured_Projects_compressed/rl_snake_ppo.webp" height="145" alt="Reinforcement Learning"/><picture><source media="(prefers-color-scheme: light)" srcset="badges/cards/highlight_rl_light.svg"/><img src="badges/cards/highlight_rl.svg" width="200"/></picture></a>
+</p>
+
+## **🗂️ All Projects**
+
+<p align="center">
 <a href="https://thibault-garel.vercel.app/#projects-all"><picture><source media="(prefers-color-scheme: light)" srcset="badges/more_projects_light.webp"/><img src="badges/more_projects.webp" width="860" alt="Preview of my other projects, fading out"/></picture></a>
 </p>
 
 <details>
-<summary><h2><b>🗂️ All Projects</b></h2> (Click me)</summary>
+<summary><b>Show all my projects</b> (Click me)</summary>
 <br>
 
 <h3 align="center">📄 Research paper</h3>
@@ -216,7 +221,9 @@ Sparse attention learned from pretraining, or how DeepSeek makes each query read
 
 </details>
 
-## **👥 Group Projects**
+<details>
+<summary><h2><b>👥 Group Projects</b></h2> (Click me)</summary>
+<br>
 
 <p align="center">
 <a href="https://www.linkedin.com/feed/update/urn:li:activity:7457567844990382080/"><img src="Logo_Group_Projects_compressed/group_hackathon_cnd_sq.png" height="148" alt="Hackathon CND"/><picture><source media="(prefers-color-scheme: light)" srcset="badges/cards/group_cnd_light.svg"/><img src="badges/cards/group_cnd.svg" width="400"/></picture></a><br>
@@ -235,6 +242,8 @@ Sparse attention learned from pretraining, or how DeepSeek makes each query read
 <a href="https://www.linkedin.com/in/thibaultgarel/"><img src="https://img.shields.io/badge/Thibault_Garel-0A66C2?style=flat-square&logo=linkedin&logoColor=white"/></a>&nbsp;<a href="https://www.linkedin.com/in/axelbrons/"><img src="https://img.shields.io/badge/Axel_Br%C3%B6ns-0A66C2?style=flat-square&logo=linkedin&logoColor=white"/></a>&nbsp;<a href="https://www.linkedin.com/in/mathis-lacombe34/"><img src="https://img.shields.io/badge/Mathis_Lacombe-0A66C2?style=flat-square&logo=linkedin&logoColor=white"/></a>&nbsp;<a href="https://www.linkedin.com/in/jarfino-houngbadji/"><img src="https://img.shields.io/badge/Jarfino_Houngbadji-0A66C2?style=flat-square&logo=linkedin&logoColor=white"/></a>&nbsp;<a href="https://www.linkedin.com/in/demba-sow-achta/"><img src="https://img.shields.io/badge/Achta_Sow_Demba-0A66C2?style=flat-square&logo=linkedin&logoColor=white"/></a>&nbsp;<a href="https://www.linkedin.com/in/djebril-laouedj-9684b4219/"><img src="https://img.shields.io/badge/Djebril_Laouedj-0A66C2?style=flat-square&logo=linkedin&logoColor=white"/></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/bikram-pratim-bhuyan-01887589/"><img src="https://img.shields.io/badge/Bikram_Bhuyan-0A66C2?style=flat-square&logo=linkedin&logoColor=white"/></a>* <br>
 <a href="https://github.com/Thibault-GAREL/ILab_Hackathon-Resiliant_AI-test"><img src="https://img.shields.io/badge/Tests-00b4c2?style=flat-square&logo=github&logoColor=white"/></a>&nbsp;<a href="https://github.com/Thibault-GAREL/ILab_Hackathon-Resiliant_AI-Dataset_unifi-Benchmark"><img src="https://img.shields.io/badge/Dataset_Benchmark-00b4c2?style=flat-square&logo=github&logoColor=white"/></a>
 </p>
+
+</details>
 
 ## **🛠️ Skills & Tools**
 
