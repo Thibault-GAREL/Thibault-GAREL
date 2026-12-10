@@ -13,10 +13,20 @@ Ce fichier documente l'architecture du README et la procédure pour ajouter un n
 | `generate_light_cards.py` | Génère les variantes `_light.svg` à partir des SVG dark + wrap le README en `<picture>`. **Bug regex corrigé** (stateful parser). |
 | `round_logos.py` | Applique aux images de logo : resize 140px, coins arrondis, ombre colorée. **Idempotent** : skip si déjà processé (height = DISPLAY_H + PAD_Y). |
 | `make_research_thumbs.py` | Génère **tous les assets de la section Research paper** : les 3 vignettes OPENER 210×140 (papier IEEE, Hugging Face, diagramme d'architecture, chacune avec sa bande de libellé colorée), les 2 vignettes Law-OPENER ajoutées le 2026-10-21, même bandeau jaune (**NLLP paper** sur la 1re page du papier NLLP 2026, **Law-OPENER code** sur son propre diagramme d'architecture) **et** les 5 cartes SVG dark + light. Rasterise les sources SVG via **Chrome headless** (aucun rasteriseur SVG n'est installé dans les venvs), compose avec Pillow, puis réutilise `round_logos.process_frame`, `generate_cards.svg()` et les règles de `generate_light_cards`. Le texte des cartes vient de `generate_cards.projects` (source unique). Lit les assets sources dans les repos `LyRIDS_Opener` et `LyRIDS_Opener_Legal`. |
+| `make_highlights.py` | Génère les assets de la section **Selected Work** (2026-12-10) : la tuile 3:2 du hackathon CND (`Logo_Group_Projects[_compressed]/group_hackathon_cnd_tile.png`, l'emblème sur le turquoise `#00b4c2` du logo de groupe), les cartes `highlight_*.svg` dark + light (texte dans `generate_cards.highlight_cards`), et le **teaser flouté** `badges/more_projects[_light].webp` (3 rangées d'autres projets, flou qui grossit vers le bas puis fondu transparent). Rendu par Chrome headless, deux fois (sur noir et sur blanc) pour retrouver la transparence, puis flou en alpha prémultiplié avec OpenCV. Lancer avec `basic_env`. |
 | `compress_images.py` | Compresse les images de `Logo_*` vers `Logo_*_compressed/` (préserve la transparence GIF). |
-| `update_readme_cards.py` | Régénère les sections Featured + Group du README depuis les listes de projets. ⚠️ **Désynchronisé, ne pas lancer tel quel** (constaté le 2026-11-01) : il supprimerait la section Learning notes, qui vit entre Featured et Group, et ajouterait des `---` sous les sous-titres RL. Garder ses listes à jour, mais éditer le README à la main. |
+| `update_readme_cards.py` | Régénère les sections Featured + Group du README depuis les listes de projets. ⚠️ **Désynchronisé, ne pas lancer tel quel** (constaté le 2026-11-01) : il supprimerait la section Learning notes, qui vit entre Featured et Group, et ajouterait des `---` sous les sous-titres RL. Depuis le 2026-12-10 il ignore aussi Selected Work et le `details` d'All Projects. Garder ses listes à jour, mais éditer le README à la main. |
 | `generate_timeline.py` | Génère la **frise verticale "Academic Background"** (haut du README) : `badges/academic_timeline.svg` (dark) + `badges/academic_timeline_light.svg` (light). Data inline dans `MILESTONES`. **Contient le moteur de rendu partagé** `render(milestones, theme)` (importé par `generate_experience.py`). Style arrondi sans ombres, switch dark/light dans le SVG. Voir section dédiée ci-dessous. |
 | `generate_experience.py` | Génère la **frise verticale "Professional Experience"** : `badges/experience_timeline.svg` (dark) + `_light.svg`. **Réutilise `render()` de `generate_timeline.py`** (import), data inline dans `EXPERIENCE` (ordre récent → ancien). Même schéma de dict que `MILESTONES`. |
+
+## ⭐ Selected Work et 🗂️ All Projects (2026-12-10)
+
+Pourquoi : en entretien, Thibault a été interrogé en détail sur un vieux projet rapide. Les visiteurs doivent voir d'abord ses travaux les plus aboutis, le reste vient après.
+
+- **⭐ Selected Work** (ex « ✨ Featured Projects ») : six tuiles au plus, trois rangées de deux, choisies par Thibault. Dans l'ordre : OPENER (vignette du papier, carte `highlight_opener`, lien **GitHub** tant que le papier de journal n'est pas publié), Law-OPENER (vignette et carte du papier NLLP, lien ACL Anthology), hackathon CND (tuile `group_hackathon_cnd_tile.png`, carte `highlight_cnd`, lien `https://lnkd.in/p/eQRW2rQ9`), Original LLM, Neural Networks from Scratch (C), et **RL Algorithms Compared** (logo Snake PPO, carte `highlight_rl`, catégorie `rl` de `categories.py`). Cette dernière mène au bloc RL du portfolio, `https://thibault-garel.vercel.app/#projects-reinforcement-learning`, qui déplie la liste et descend dessus. Les cinq autres reprennent les logos et, sauf OPENER, les cartes existantes.
+- **Le teaser** : sous la dernière rangée, dans le même `<p>`, `badges/more_projects.webp` (variante `_light` dans un `<picture>`) montre trois rangées d'autres projets qui se floutent puis disparaissent, comme un article payant. GitHub supprime le CSS, donc le flou est cuit dans l'image, avec un fond transparent qui marche sur tous les thèmes. Il est lié à `https://thibault-garel.vercel.app/#projects-all` (sinon GitHub l'entourerait d'un lien vers l'image brute). Ses tuiles sont dans `make_highlights.TEASER_ROWS`, choisies hors Selected Work. Pas besoin de le refaire quand un projet s'ajoute.
+- **🗂️ All Projects** : tout l'ancien contenu (Research paper à Data Analysis) est dans un `<details>` fermé, juste sous le teaser, avec le même `<summary><h2>` que Professional Experience. Les six entrées de Selected Work y restent aussi.
+- **Un nouveau projet va dans All Projects**, jamais dans Selected Work, sauf demande explicite de Thibault. Une entrée de Selected Work ne change que sur sa demande, et des deux côtés (README et `my-portfolio/data/highlights.ts`). Pour en changer le texte : `generate_cards.highlight_cards`, puis `python make_highlights.py`.
 
 ## ✅ Pipeline complet (régénérer tout)
 
@@ -72,7 +82,7 @@ Toujours poser ces questions avant de commencer :
 - **Catégorie** (voir tableau ci-dessous)
 - **Titre court** de la carte (max ~21 caractères par ligne, idéalement 1 ligne)
 - **Description courte** (max ~29 caractères par ligne, idéalement 3 lignes)
-- **Position dans le README** (entre quel projet existant et lequel ?)
+- **Position dans le README** (entre quel projet existant et lequel ?), toujours dans All Projects
 - **Logo** : nom du fichier que l'utilisateur va déposer dans `Logo_Featured_Projects/` (PNG si fixe, GIF source si animé, converti en WebP par le pipeline)
 - **Date du projet** (ex : `2026-04-15`, ou `avril 2026` si le mois précis suffit) — utilisée pour le récap portfolio (le portfolio Vercel trie les projets par catégorie + date)
 
@@ -175,7 +185,7 @@ Pour un logo animé (WebP), c'est la même structure, seule l'extension change :
 
 - Cartes par paires séparées par `&emsp;`
 - Lignes séparées par `<br><br>`
-- À insérer dans le `<p>` de la catégorie (chaque catégorie a son propre `<p>`)
+- À insérer dans le `<p>` de la catégorie (chaque catégorie a son propre `<p>`), donc **dans le `<details>` d'All Projects**, jamais dans Selected Work
 
 > ⚠️ **Limite connue** : sur viewport étroit, le logo et le SVG d'un même projet peuvent wrapper sur des lignes séparées (les `<img>`/`<picture>` sont des éléments inline). Tentative d'utiliser `<table align="left">` flotté pour les garder collés → **ÉCHEC** : GitHub applique `display: block` + bordures à tous les `<table>` du markdown, donc chaque carte se retrouvait isolée sur sa propre ligne avec des bordures visibles. **Garder le format inline `<a>...</a>` actuel.** Pour vraiment garantir image+SVG côte-à-côte, il faudrait combiner les deux en une seule image par projet (PNG/SVG composé), au prix de perdre l'animation GIF ou le switch dark/light.
 

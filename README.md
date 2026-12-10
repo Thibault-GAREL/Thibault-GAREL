@@ -53,7 +53,18 @@ I'm an **AI maker** at [Intelligence Lab](https://www.ece.fr/intelligence-lab/),
 
 ---
 
-## **✨ Featured Projects**
+## **⭐ Selected Work**
+
+<p align="center">
+<a href="https://github.com/Thibault-GAREL/LyRIDS_OPENER"><img src="Logo_Featured_Projects_compressed/research_opener_paper.png" height="145" alt="OPENER paper"/><picture><source media="(prefers-color-scheme: light)" srcset="badges/cards/highlight_opener_light.svg"/><img src="badges/cards/highlight_opener.svg" width="200"/></picture></a>&emsp;<a href="https://aclanthology.org/2026.nllp-1.40/"><img src="Logo_Featured_Projects_compressed/research_law_opener_paper.png" height="145" alt="NLLP paper"/><picture><source media="(prefers-color-scheme: light)" srcset="badges/cards/research_law_opener_paper_light.svg"/><img src="badges/cards/research_law_opener_paper.svg" width="200"/></picture></a><br><br>
+<a href="https://lnkd.in/p/eQRW2rQ9"><img src="Logo_Group_Projects_compressed/group_hackathon_cnd_tile.png" height="145" alt="Hackathon CND"/><picture><source media="(prefers-color-scheme: light)" srcset="badges/cards/highlight_cnd_light.svg"/><img src="badges/cards/highlight_cnd.svg" width="200"/></picture></a>&emsp;<a href="https://github.com/Thibault-GAREL/Language_Models"><img src="Logo_Featured_Projects_compressed/lm_original_llm.png" height="145" alt="Original LLM"/><picture><source media="(prefers-color-scheme: light)" srcset="badges/cards/lm_original_llm_light.svg"/><img src="badges/cards/lm_original_llm.svg" width="200"/></picture></a><br><br>
+<a href="https://github.com/Thibault-GAREL/Neural_Network_from_Scratch"><img src="Logo_Featured_Projects_compressed/neural_net_from_scratch.webp" height="145" alt="Neural Networks"/><picture><source media="(prefers-color-scheme: light)" srcset="badges/cards/neural_scratch_light.svg"/><img src="badges/cards/neural_scratch.svg" width="200"/></picture></a>&emsp;<a href="https://thibault-garel.vercel.app/#projects-reinforcement-learning"><img src="Logo_Featured_Projects_compressed/rl_snake_ppo.webp" height="145" alt="Reinforcement Learning"/><picture><source media="(prefers-color-scheme: light)" srcset="badges/cards/highlight_rl_light.svg"/><img src="badges/cards/highlight_rl.svg" width="200"/></picture></a><br><br>
+<a href="https://thibault-garel.vercel.app/#projects-all"><picture><source media="(prefers-color-scheme: light)" srcset="badges/more_projects_light.webp"/><img src="badges/more_projects.webp" width="860" alt="Preview of my other projects, fading out"/></picture></a>
+</p>
+
+<details>
+<summary><h2><b>🗂️ All Projects</b></h2> (Click me)</summary>
+<br>
 
 <h3 align="center">📄 Research paper</h3>
 
@@ -181,6 +192,10 @@ I'm an **AI maker** at [Intelligence Lab](https://www.ece.fr/intelligence-lab/),
 <p align="center">
 <a href="https://github.com/Thibault-GAREL/ISS_Analysis_Spark"><img src="Logo_Featured_Projects_compressed/data_iss_analysis.png" height="145" alt="ISS Analysis"/><picture><source media="(prefers-color-scheme: light)" srcset="badges/cards/data_iss_light.svg"/><img src="badges/cards/data_iss.svg" width="200"/></picture></a>
 </p>
+
+</details>
+
+---
 
 <details>
 <summary><h2><b>📚 Learning notes</b></h2> (Click me)</summary>

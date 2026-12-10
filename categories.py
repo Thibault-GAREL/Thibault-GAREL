@@ -24,6 +24,8 @@ CATEGORIES: dict[str, tuple[str, str]] = {
     'rl_ql':    ('📈 Q-LEARNING',        RL_GREEN),
     'rl_ppo':   ('🎯 PPO',               RL_GREEN),
     'rl_unity': ('🎮 UNITY ML-AGENTS',   RL_GREEN),
+    # The whole RL family on one card, used by the Selected Work section only.
+    'rl':       ('🎮 REINFORCEMENT LEARNING', RL_GREEN),
     'speech':   ('🎙 SPEECH RECOGNITION', '#ea580c'),
     'games':    ('🕹 GAMES',             '#0891b2'),
     'physics':  ('⚙ PHYSICS SIMULATION', '#0d9488'),

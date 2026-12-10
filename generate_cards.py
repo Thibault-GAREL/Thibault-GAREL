@@ -174,6 +174,23 @@ group_projects = [
      ['T. Garel · A. Brons · M. Lacombe', 'J. Houngbadji · D. Sow Achta · D. Laouedj', '⭐ B. P. Bhuyan (researcher)']),
 ]
 
+# Selected Work, the highlights shown before every other project in the README.
+# Only the cards that differ from an existing one live here: the Law-OPENER
+# paper, the Original LLM and the neural networks in C reuse their own card.
+# Built with their shadow and light variant by make_highlights.py, not by the
+# __main__ below.
+highlight_cards = [
+    # (filename, cat, title, desc, [link_labels])
+    # The journal paper is not out yet, so its tile leads to the code for now.
+    ('highlight_opener', 'research', 'OPENER Paper',
+     'Open NER from pre-trained bricks. 40.1 AMI e2e, 39.5 zero-shot.', ['GitHub']),
+    ('highlight_cnd', 'group', 'CND Hackathon',
+     '1st place. AI detecting cyberattacks against the French army.', ['LinkedIn']),
+    # The tile leads to the Reinforcement Learning block of the portfolio.
+    ('highlight_rl', 'rl', 'RL Algorithms Compared',
+     'Genetic, DQL, PPO and more, on Snake, driving and 3D Unity agents.', ['All RL projects']),
+]
+
 if __name__ == '__main__':
     for fname, cat, title, desc, links, members in projects:
         content = svg(cat, title, desc, links, members, min_h=140)
