@@ -230,7 +230,7 @@ Sparse attention learned from pretraining, or how DeepSeek makes each query read
 
 </details>
 
-<details>
+<details open>
 <summary><h3><b>👥 Group Projects</b></h3> (Click me)</summary>
 <br>
 
