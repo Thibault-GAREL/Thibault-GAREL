@@ -17,7 +17,7 @@ MILESTONES = [
         "date": "2026 - 2027",
         "icon": "⭐",
         "title": "École Polytechnique (l'X)",
-        "tag": "Double Degree",
+        "tag": "Master",
         "desc": ["M2 Data Science · AI focus: generative AI, language, vision, audio, XAI"],
         "accent": "#e0a82e",
         "highlight": True,

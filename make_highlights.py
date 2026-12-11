@@ -10,7 +10,7 @@ in the README. Three outputs:
 2. The highlight cards listed in `generate_cards.highlight_cards`, dark and light,
    with the usual shadow.
 3. The teaser, `badges/more_projects.webp` and `_light.webp`: the first lines of
-   All Projects (Research paper, OPENER, Law-OPENER), cut from the README itself,
+   Personal Projects (Research paper, OPENER), cut from the README itself,
    blurred more and more towards the bottom and fading out, like a paywalled
    article. GitHub strips CSS, so the blur is baked into an image. Its background
    is transparent, so it blends into any GitHub theme.
@@ -77,11 +77,12 @@ def build_cards() -> None:
 
 # ── 3. Teaser ─────────────────────────────────────────────────────────────────
 
-# The teaser is a cut of the README itself: the first lines of All Projects,
-# from the Research paper heading up to the Language Models one, rendered the
-# way GitHub renders them. Rerun this script when that part of the README changes.
+# The teaser is a cut of the README itself: the first lines of Personal
+# Projects, from the Research paper heading up to the Law-OPENER one, rendered
+# the way GitHub renders them. Short on purpose, so the blur comes quickly
+# (Thibault, 2026-12-11). Rerun this script when that part of the README changes.
 TEASER_FROM = '<h3 align="center">📄 Research paper</h3>'
-TEASER_TO = '<h3 align="center">📝 Language Models</h3>'
+TEASER_TO = '#### **⚖️ Law-OPENER'
 
 TEASER_W = 860                   # shown at 860 px wide, like the rows of tiles
 TOP_PAD = 6                      # keeps the top of the first heading
@@ -89,13 +90,15 @@ MAX_H = 1400                     # render height, cropped to the content afterwa
 SCALE = 2                        # rendered at 2x
 
 # The Gaussian sigma grows exponentially down the image: sharp over the headings
-# and the first row of tiles, about 1 px over the second, 14 px at the bottom
-# (display px).
+# and the first row of tiles, then the second row sinks fast, 14 px at the
+# bottom (display px).
 BLUR_MAX = 14 * SCALE
-BLUR_GROWTH = 5.5
-FADE_START = 0.55                # share of the height where the fade out begins
+BLUR_GROWTH = 5.0
+FADE_START = 0.62                # share of the height where the fade out begins
 
-# The few rules of GitHub's markdown stylesheet that this excerpt uses.
+# The few rules of GitHub's markdown stylesheet that this excerpt uses. The
+# content of All Projects is left-aligned (<div align="left">), only the
+# headings and rows that carry align="center" are centred.
 THEMES = {
     'dark':  {'fg': '#f0f6fc', 'border': '#3d444d', 'suffix': ''},
     'light': {'fg': '#1f2328', 'border': '#d1d9e0', 'suffix': '_light'},

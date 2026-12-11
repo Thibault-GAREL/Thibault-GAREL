@@ -26,7 +26,7 @@ I'm an **AI maker** at [Intelligence Lab](https://www.ece.fr/intelligence-lab/),
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="badges/academic_timeline_light.svg"/>
-    <img src="badges/academic_timeline.svg" width="80%" alt="Academic Background timeline: École Polytechnique, M2 Data Science double degree (2026-2027), ECE Paris engineering school, Data & AI major (2022-2027), Edinburgh Napier University exchange (2024), High School Diploma with highest honours (2022)"/>
+    <img src="badges/academic_timeline.svg" width="80%" alt="Academic Background timeline: École Polytechnique, Master in Data Science (2026-2027), ECE Paris engineering school, Data & AI major (2022-2027), Edinburgh Napier University exchange (2024), High School Diploma with highest honours (2022)"/>
   </picture>
 </p>
 
@@ -57,18 +57,27 @@ I'm an **AI maker** at [Intelligence Lab](https://www.ece.fr/intelligence-lab/),
 
 <p align="center">
 <a href="https://github.com/Thibault-GAREL/LyRIDS_OPENER"><img src="Logo_Featured_Projects_compressed/research_opener_paper.png" height="145" alt="OPENER paper"/><picture><source media="(prefers-color-scheme: light)" srcset="badges/cards/highlight_opener_light.svg"/><img src="badges/cards/highlight_opener.svg" width="200"/></picture></a>&emsp;<a href="https://aclanthology.org/2026.nllp-1.40/"><img src="Logo_Featured_Projects_compressed/research_law_opener_paper.png" height="145" alt="NLLP paper"/><picture><source media="(prefers-color-scheme: light)" srcset="badges/cards/research_law_opener_paper_light.svg"/><img src="badges/cards/research_law_opener_paper.svg" width="200"/></picture></a><br><br>
-<a href="https://lnkd.in/p/eQRW2rQ9"><img src="Logo_Group_Projects_compressed/group_hackathon_cnd_tile.png" height="145" alt="Hackathon CND"/><picture><source media="(prefers-color-scheme: light)" srcset="badges/cards/highlight_cnd_light.svg"/><img src="badges/cards/highlight_cnd.svg" width="200"/></picture></a>&emsp;<a href="https://github.com/Thibault-GAREL/Language_Models"><img src="Logo_Featured_Projects_compressed/lm_original_llm.png" height="145" alt="Original LLM"/><picture><source media="(prefers-color-scheme: light)" srcset="badges/cards/lm_original_llm_light.svg"/><img src="badges/cards/lm_original_llm.svg" width="200"/></picture></a><br><br>
+<a href="https://github.com/Thibault-GAREL/Language_Models"><img src="Logo_Featured_Projects_compressed/lm_original_llm.png" height="145" alt="Original LLM"/><picture><source media="(prefers-color-scheme: light)" srcset="badges/cards/lm_original_llm_light.svg"/><img src="badges/cards/lm_original_llm.svg" width="200"/></picture></a>&emsp;<a href="https://lnkd.in/p/eQRW2rQ9"><img src="Logo_Group_Projects_compressed/group_hackathon_cnd_tile.png" height="145" alt="Hackathon CND"/><picture><source media="(prefers-color-scheme: light)" srcset="badges/cards/highlight_cnd_light.svg"/><img src="badges/cards/highlight_cnd.svg" width="200"/></picture></a><br><br>
 <a href="https://github.com/Thibault-GAREL/Neural_Network_from_Scratch"><img src="Logo_Featured_Projects_compressed/neural_net_from_scratch.webp" height="145" alt="Neural Networks"/><picture><source media="(prefers-color-scheme: light)" srcset="badges/cards/neural_scratch_light.svg"/><img src="badges/cards/neural_scratch.svg" width="200"/></picture></a>&emsp;<a href="https://thibault-garel.vercel.app/#projects-reinforcement-learning"><img src="Logo_Featured_Projects_compressed/rl_snake_ppo.webp" height="145" alt="Reinforcement Learning"/><picture><source media="(prefers-color-scheme: light)" srcset="badges/cards/highlight_rl_light.svg"/><img src="badges/cards/highlight_rl.svg" width="200"/></picture></a>
 </p>
 
 ## **🗂️ All Projects**
 
 <p align="center">
-<a href="https://thibault-garel.vercel.app/#projects-all"><picture><source media="(prefers-color-scheme: light)" srcset="badges/more_projects_light.webp"/><img src="badges/more_projects.webp" width="860" alt="Preview of my other projects, fading out"/></picture></a>
+<a href="#user-content-all-projects"><picture><source media="(prefers-color-scheme: light)" srcset="badges/more_projects_light.webp"/><img src="badges/more_projects.webp" width="860" alt="Preview of my projects, fading out"/></picture></a>
 </p>
 
+<div align="center">
+
 <details>
-<summary><b>Show all my projects</b> (Click me)</summary>
+<summary><h2><b>Show all my projects</b></h2> (Click me)</summary>
+
+<div align="left">
+
+<a id="all-projects"></a>
+
+<details open>
+<summary><h3><b>💻 Personal Projects</b></h3> (Click me)</summary>
 <br>
 
 <h3 align="center">📄 Research paper</h3>
@@ -200,13 +209,13 @@ I'm an **AI maker** at [Intelligence Lab](https://www.ece.fr/intelligence-lab/),
 
 </details>
 
----
-
 <details>
-<summary><h2><b>📚 Learning notes</b></h2> (Click me)</summary>
+<summary><h3><b>📚 Learning notes</b></h3> (Click me)</summary>
 <br>
 
 <div align="center">
+
+*Notes where I explain one aspect of AI, to understand it in depth myself*
 
 🔁 **[LLM Harness](https://github.com/Thibault-GAREL/LLM_harness)**<br>
 How the loop, the tools and the context engineering turn a stateless language model into an agent
@@ -222,7 +231,7 @@ Sparse attention learned from pretraining, or how DeepSeek makes each query read
 </details>
 
 <details>
-<summary><h2><b>👥 Group Projects</b></h2> (Click me)</summary>
+<summary><h3><b>👥 Group Projects</b></h3> (Click me)</summary>
 <br>
 
 <p align="center">
@@ -244,6 +253,12 @@ Sparse attention learned from pretraining, or how DeepSeek makes each query read
 </p>
 
 </details>
+
+</div>
+
+</details>
+
+</div>
 
 ## **🛠️ Skills & Tools**
 
