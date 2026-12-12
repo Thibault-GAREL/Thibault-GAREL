@@ -226,6 +226,9 @@ State space models, linear attention, modern RNNs and hybrids, or what replaces 
 🎯 **[Native Sparse Attention](https://github.com/Thibault-GAREL/Native_Sparse_Attention)**<br>
 Sparse attention learned from pretraining, or how DeepSeek makes each query read 5.6k tokens instead of 65k without losing quality
 
+🎲 **[Types of Generative Models](https://github.com/Thibault-GAREL/Type_of_Generative_models)**<br>
+The six families of generative models side by side, from autoregressive models to diffusion and flow matching, and what each one gives up
+
 </div>
 
 </details>
